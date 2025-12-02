@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lumine Scent – Fine Fragrances</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Lumine Scent – handcrafted perfumes that capture your signature mood."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #050509;
+      --bg-alt: #0c0c13;
+      --card: #14141c;
+      --accent: #ffc27a;
+      --accent-soft: rgba(255, 194, 122, 0.2);
+      --text: #f8f6f1;
+      --muted: #a7a4b3;
+      --border-subtle: rgba(255, 255, 255, 0.05);
+      --danger: #ff4b6b;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --max-width: 1120px;
+      --transition: all 0.25s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #181820 0, #050509 55%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 9, 0.9),
+        rgba(5, 5, 9, 0.4),
+        transparent
+      );
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.5rem;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0, #fff3dc, #f6b265, #c97c42);
+      box-shadow: 0 0 0 1px rgba(255, 194, 122, 0.2), 0 12px 35px
+        rgba(0, 0, 0, 0.7);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+    }
+
+    .brand-name {
+      font-family: "Playfair Display", serif;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -0.4rem;
+      height: 1px;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease-out;
+      background: linear-gradient(to right, #f6b265, #ffc27a, #ffffff);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 194, 122, 0.45);
+      background: radial-gradient(circle at top left, #3a2a1a, #18121a);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .nav-cta span:last-child {
+      font-size: 1.1rem;
+      margin-top: -1px;
+    }
+
+    .nav-toggle {
+      display: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 16px rgba(255, 194, 122, 0.85);
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.4rem, 4vw + 1rem, 3.6rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(120deg, #ffe0b0, #ffc27a, #fff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      max-width: 430px;
+      font-size: 0.98rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-badge {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: radial-gradient(circle at top, #18111c, #050509);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.6rem;
+    }
+
+    .btn-primary {
+      padding: 0.85rem 1.7rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle at top left, #ffe0b0, #ffc27a, #f6b265);
+      color: #29180c;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.8);
+    }
+
+    .btn-ghost {
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: var(--transition);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .hero-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-note strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* HERO IMAGE SIDE */
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #241821, #050509);
+      border-radius: var(--radius-xl);
+      padding: 1.8rem 1.5rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-glow {
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle at 10% 0, rgba(255, 241, 213, 0.18), transparent 55%),
+        radial-gradient(circle at 90% 100%, rgba(255, 76, 112, 0.14), transparent 55%);
+      opacity: 0.9;
+      z-index: -1;
+    }
+
+    .bottle-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.4rem;
+      align-items: center;
+    }
+
+    @media (max-width: 600px) {
+      .bottle-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bottle {
+      position: relative;
+      aspect-ratio: 3 / 5;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(160deg, rgba(9, 8, 13, 0.1), rgba(255, 255, 255, 0.12)),
+        radial-gradient(circle at 10% 0, #fff2df, #f6b265, #7b4b31);
+      overflow: hidden;
+      box-shadow: 0 36px 70px rgba(0, 0, 0, 0.9);
+    }
+
+    .bottle-inner {
+      position: absolute;
+      inset: 12%;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), rgba(255, 221, 178, 0.2));
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1.2rem 1rem;
+    }
+
+    .bottle-label {
+      text-align: center;
+    }
+
+    .bottle-label h3 {
+      font-family: "Playfair Display", serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .bottle-label p {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(5, 5, 9, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.75rem;
+      color: var(--muted);
+      width: fit-content;
+    }
+
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .notes-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .note-pill {
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-top: 0.3rem;
+    }
+
+    .price-main {
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .price-muted {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .price-tagline {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* SECTION GENERIC */
+
+    section {
+      padding: 2.5rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 360px;
+    }
+
+    /* PRODUCTS */
+
+    .product-grid {
+      display: grid;
+      gap: 1.4rem;
+    }
+
+    @media (min-width: 720px) {
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .product-card {
+      background: linear-gradient(145deg, #111118, #07070d);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .product-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(255, 194, 122, 0.06), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+      pointer-events: none;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 194, 122, 0.3);
+    }
+
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    .product-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .product-name {
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .product-notes {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    .product-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.6rem;
+      gap: 0.4rem;
+    }
+
+    .btn-mini {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 194, 122, 0.7);
+      background: radial-gradient(circle at top left, #ffe0b0, #ffc27a);
+      color: #29180c;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-mini:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    .product-link {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+    }
+
+    /* STORY / INGREDIENTS */
+
+    .split {
+      display: grid;
+      gap: 1.8rem;
+    }
+
+    @media (min-width: 780px) {
+      .split {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      }
+    }
+
+    .story-card {
+      background: linear-gradient(140deg, #111118, #07070d);
+      padding: 1.4rem 1.2rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .story-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .story-grid {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .story-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .story-item {
+      padding: 0.9rem 0.85rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top, #18121f, #050509);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .story-item h4 {
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+
+    .badge-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    /* TESTIMONIALS */
+
+    .testimonial-row {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 780px) {
+      .testimonial-row {
+        grid-template-columns: 1.3fr 0.9fr;
+      }
+    }
+
+    .testimonial-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 720px) {
+      .testimonial-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .testimonial-card {
+      border-radius: 16px;
+      padding: 0.9rem 0.85rem;
+      background: linear-gradient(145deg, #111118, #050509);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .testimonial-card strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+      font-size: 0.83rem;
+    }
+
+    .rating {
+      font-size: 0.8rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .rating span {
+      font-size: 0.85rem;
+      margin-right: 0.15rem;
+    }
+
+    .rating small {
+      color: var(--muted);
+      margin-left: 0.2rem;
+    }
+
+    .score-card {
+      border-radius: 16px;
+      padding: 1.1rem 1rem;
+      background: radial-gradient(circle at top, #24181f, #050509);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .score-main {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* NEWSLETTER / CONTACT */
+
+    .cta-section {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .cta-card {
+      background: radial-gradient(circle at top, #261b1a, #050509);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      padding: 1.8rem 1.6rem;
+      display: grid;
+      gap: 1.6rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (min-width: 780px) {
+      .cta-card {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: center;
+      }
+    }
+
+    .cta-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .cta-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .input {
+      flex: 1 1 180px;
+      min-width: 0;
+      padding: 0.7rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 5, 9, 0.8);
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .input::placeholder {
+      color: #6f6b7a;
+    }
+
+    .input:focus {
+      border-color: rgba(255, 194, 122, 0.7);
+      box-shadow: 0 0 0 1px rgba(255, 194, 122, 0.35);
+    }
+
+    .contact-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .contact-meta a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 4px;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 0.8rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 520px) {
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.15rem;
+      color: #807c8b;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.6rem 0 1.4rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 4px;
+    }
+
+    /* RESPONSIVE NAV */
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        right: 1.2rem;
+        background: rgba(5, 5, 9, 0.98);
+        border-radius: 16px;
+        border: 1px solid var(--border-subtle);
+        padding: 0.8rem 0.9rem;
+        margin-top: 0.3rem;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .nav-links.mobile-open a {
+        padding: 0.25rem 0.1rem;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="#top" class="brand">
+          <div class="brand-mark"></div>
+          <div class="brand-text">
+            <!-- CHANGE BRAND NAME HERE -->
+            <div class="brand-name">LUMINE SCENT</div>
+            <div class="brand-tagline">Eau de parfum atelier</div>
+          </div>
+        </a>
+
+        <nav>
+          <div class="nav-links" id="navLinks">
+            <a href="#collections">Collection</a>
+            <a href="#story">Our Story</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#contact">Contact</a>
+            <button class="nav-cta" onclick="scrollToSection('collections')">
+              <span>Shop now</span>
+              <span>↗</span>
+            </button>
+          </div>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                <span>New · Limited bottles only</span>
+              </div>
+
+              <h1 class="hero-title">
+                Your <span class="highlight">signature scent</span>, bottled in
+                a moment.
+              </h1>
+
+              <p class="hero-subtitle">
+                Lumine Scent crafts small-batch perfumes designed to linger
+                softly on the skin and loudly in their memories.
+              </p>
+
+              <div class="hero-badges">
+                <div class="hero-badge">Unisex fragrances</div>
+                <div class="hero-badge">Parisian oils · Made in India</div>
+                <div class="hero-badge">Cruelty-free · IFRA compliant</div>
+              </div>
+
+              <div class="hero-actions">
+                <button class="btn-primary" onclick="scrollToSection('collections')">
+                  <span>Explore collection</span>
+                  <span>✦</span>
+                </button>
+                <button class="btn-ghost" onclick="scrollToSection('story')">
+                  <span>Smell the story</span>
+                  <span>➝</span>
+                </button>
+              </div>
+
+              <div class="hero-note">
+                <strong>Free shipping</strong> on orders above ₹1,999 ·
+                Delivered in 3–6 business days.
+              </div>
+            </div>
+
+            <!-- Hero visual -->
+            <div class="hero-visual">
+              <div class="hero-card">
+                <div class="hero-glow"></div>
+
+                <div class="bottle-wrap">
+                  <div class="bottle">
+                    <div class="bottle-inner">
+                      <div class="bottle-label">
+                        <!-- CHANGE FLAGSHIP FRAGRANCE NAME HERE -->
+                        <h3>Golden Hour 27</h3>
+                        <p>Eau de parfum · 50 ml</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="hero-meta">
+                    <div class="chip">
+                      <span class="chip-dot"></span>
+                      Bestseller of the season
+                    </div>
+
+                    <div>
+                      <div class="notes-row">
+                        <div class="note-pill">Top: Bergamot · Pear</div>
+                        <div class="note-pill">Heart: Jasmine · Orange blossom</div>
+                        <div class="note-pill">Base: Vanilla · Sandalwood</div>
+                      </div>
+
+                      <div class="price-row">
+                        <div class="price-main">₹2,490</div>
+                        <div class="price-muted">₹2,990</div>
+                      </div>
+                      <div class="price-tagline">Inclusive of all taxes · 10–12h wear</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLLECTION -->
+      <section id="collections">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">The Collection</h2>
+              <p class="section-sub">
+                Three distinct moods. One signature style. Layer them, share
+                them, or make one entirely your own.
+              </p>
+            </div>
+            <div class="section-sub">
+              Need bulk / gifting orders?{" "}
+              <span style="text-decoration: underline; text-decoration-style: dotted;">
+                Contact us for custom boxes.
+              </span>
+            </div>
+          </div>
+
+          <div class="product-grid">
+            <!-- Product 1 -->
+            <article class="product-card">
+              <div class="product-tag">Eau de parfum · 50 ml</div>
+              <h3 class="product-name">Golden Hour 27</h3>
+              <p class="product-notes">
+                A warm, luminous blend of citrus, white florals and creamy woods.
+                Think sunset on a slow Sunday.
+              </p>
+              <div class="product-meta">
+                <span>Wear: Day to night</span>
+                <span>Longevity: 8–10h</span>
+              </div>
+              <div class="product-cta-row">
+                <button class="btn-mini">Add to cart</button>
+                <div class="product-link">
+                  <span>View notes</span>
+                  <span>↗</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="product-card">
+              <div class="product-tag">Eau de parfum · 50 ml</div>
+              <h3 class="product-name">Midnight Velvet</h3>
+              <p class="product-notes">
+                Dark berries, rose and patchouli wrapped in soft amber.
+                Seductive without shouting.
+              </p>
+              <div class="product-meta">
+                <span>Wear: Evenings</span>
+                <span>Longevity: 10–12h</span>
+              </div>
+              <div class="product-cta-row">
+                <button class="btn-mini">Add to cart</button>
+                <div class="product-link">
+                  <span>View notes</span>
+                  <span>↗</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="product-card">
+              <div class="product-tag">Eau de parfum · 50 ml</div>
+              <h3 class="product-name">Clean Linen 08</h3>
+              <p class="product-notes">
+                Crisp citrus, neroli and soft musks – like fresh sheets and
+                quiet mornings by the window.
+              </p>
+              <div class="product-meta">
+                <span>Wear: Daily</span>
+                <span>Longevity: 6–8h</span>
+              </div>
+              <div class="product-cta-row">
+                <button class="btn-mini">Add to cart</button>
+                <div class="product-link">
+                  <span>View notes</span>
+                  <span>↗</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORY / INGREDIENTS -->
+      <section id="story">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Behind the bottle</h2>
+            <p class="section-sub">
+              Built in micro-batches so every bottle that reaches you still
+              smells like the perfumer’s first sketch.
+            </p>
+          </div>
+
+          <div class="split">
+            <div class="story-card">
+              <p>
+                Lumine Scent was born from the idea that fragrance should feel
+                like a memory, not a logo. We work with high-grade oils imported
+                from France and Italy, blended and bottled locally in small
+                runs.
+              </p>
+              <div class="story-grid">
+                <div class="story-item">
+                  <div class="badge-soft">Quality first</div>
+                  <h4>IFRA-compliant oils</h4>
+                  <p>
+                    Every formula follows global safety guidelines while keeping
+                    projection and longevity in mind.
+                  </p>
+                </div>
+                <div class="story-item">
+                  <div class="badge-soft">Conscious choice</div>
+                  <h4>Cruelty-free & vegan</h4>
+                  <p>
+                    No animal testing, ever. Our musks and ambers are all
+                    lab-created and skin-safe.
+                  </p>
+                </div>
+                <div class="story-item">
+                  <div class="badge-soft">Made to last</div>
+                  <h4>High oil concentration</h4>
+                  <p>
+                    Eau de parfum strength with 18–22% fragrance oil for a
+                    longer, smoother dry-down.
+                  </p>
+                </div>
+                <div class="story-item">
+                  <div class="badge-soft">Gifting ready</div>
+                  <h4>Hand-wrapped boxes</h4>
+                  <p>
+                    Each bottle ships in a soft-touch box with a personalized
+                    note option at checkout.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="story-card">
+              <p>
+                Notes that feel like you, not just &ldquo;for him&rdquo; or
+                &ldquo;for her&rdquo;. Our perfumes are built to be worn by
+                whoever reaches for the bottle.
+              </p>
+              <div class="story-grid">
+                <div class="story-item">
+                  <h4>How to wear</h4>
+                  <p>
+                    Spray 2–4 times on pulse points – wrists, neck, behind ears
+                    and inner elbows. Don’t rub, just let it settle.
+                  </p>
+                </div>
+                <div class="story-item">
+                  <h4>Best storage</h4>
+                  <p>
+                    Keep away from direct sunlight and heat. A cool, dry
+                    cabinet keeps your perfume stable for longer.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section id="testimonials">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">What they’re saying</h2>
+            <p class="section-sub">
+              Real words from real noses. These are snippets from our early
+              community and repeat buyers.
+            </p>
+          </div>
+
+          <div class="testimonial-row">
+            <div class="testimonial-list">
+              <div class="testimonial-card">
+                <div class="rating">
+                  <span>★★★★★</span>
+                  <small>Golden Hour 27</small>
+                </div>
+                <strong>“Got asked three times what I’m wearing.”</strong>
+                <p>
+                  It’s warm but still fresh. Lasted literally the whole workday
+                  and then some dinner plans.
+                </p>
+                <div style="margin-top: 0.4rem;">– Aditi, Mumbai</div>
+              </div>
+
+              <div class="testimonial-card">
+                <div class="rating">
+                  <span>★★★★★</span>
+                  <small>Midnight Velvet</small>
+                </div>
+                <strong>“Date-night in a bottle.”</strong>
+                <p>
+                  Sweet, dark and cozy. Smells niche, not like anything I’ve
+                  used from the mall brands.
+                </p>
+                <div style="margin-top: 0.4rem;">– Rohan, Bengaluru</div>
+              </div>
+
+              <div class="testimonial-card">
+                <div class="rating">
+                  <span>★★★★☆</span>
+                  <small>Clean Linen 08</small>
+                </div>
+                <strong>“Office safe but still special.”</strong>
+                <p>
+                  My everyday scent now. Soft, musky and clean – doesn’t
+                  overpower in meetings.
+                </p>
+                <div style="margin-top: 0.4rem;">– Sana, Delhi</div>
+              </div>
+
+              <div class="testimonial-card">
+                <div class="rating">
+                  <span>★★★★★</span>
+                  <small>Gift box</small>
+                </div>
+                <strong>“Packaging is honestly stunning.”</strong>
+                <p>
+                  Ordered a trio as a wedding gift. Came with a handwritten
+                  card, which was a lovely touch.
+                </p>
+                <div style="margin-top: 0.4rem;">– Karan, Chandigarh</div>
+              </div>
+            </div>
+
+            <div class="score-card">
+              <div>Customer happiness score</div>
+              <div class="score-main">4.8 / 5</div>
+              <div>Based on our first 1,200+ orders across India.</div>
+              <div style="font-size: 0.8rem; margin-top: 0.3rem;">
+                ✦ Free replacements for damage in transit.<br />
+                ✦ Hassle-free returns within 7 days on unused bottles.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA / CONTACT -->
+      <section class="cta-section" id="contact">
+        <div class="container">
+          <div class="cta-card">
+            <div>
+              <h2 class="cta-title">Smell it before you commit.</h2>
+              <p class="cta-text">
+                Join the waitlist for our discovery set – 3 × 5 ml sprays so you
+                can live with each scent for a week before choosing your full
+                bottle.
+              </p>
+              <form class="form-row" onsubmit="handleWaitlist(event)">
+                <input
+                  type="email"
+                  required
+                  class="input"
+                  placeholder="Enter your email"
+                  id="waitlistEmail"
+                />
+                <button type="submit" class="btn-primary">
+                  <span>Join waitlist</span>
+                  <span>➝</span>
+                </button>
+              </form>
+              <div class="contact-meta" id="waitlistMessage" style="margin-top: 0.8rem;">
+                No spam, ever. Just launch dates, offers and scent stories.
+              </div>
+            </div>
+
+            <div class="contact-grid">
+              <div class="contact-item">
+                <span>Say hello</span>
+                <!-- UPDATE YOUR EMAIL HERE -->
+                <div>hello@luminescent.studio</div>
+              </div>
+              <div class="contact-item">
+                <span>Whatsapp</span>
+                <!-- UPDATE YOUR WHATSAPP / PHONE HERE -->
+                <div>+91-98765-43210</div>
+              </div>
+              <div class="contact-item">
+                <span>Instagram</span>
+                <!-- UPDATE YOUR INSTAGRAM HANDLE HERE -->
+                <div>@luminescent.studio</div>
+              </div>
+              <div class="contact-item">
+                <span>Shipping from</span>
+                <div>Delhi NCR · Pan-India delivery</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container footer-row">
+        <div>© <span id="year"></span> Lumine Scent. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="#top">Back to top</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Refunds & returns</a>
+          <a href="#">Terms of service</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scroll helper
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("mobile-open");
+    });
+
+    // Close mobile nav when a link is clicked
+    Array.from(navLinks.querySelectorAll("a")).forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("mobile-open");
+      });
+    });
+
+    // Waitlist mock handler
+    function handleWaitlist(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById("waitlistEmail");
+      const message = document.getElementById("waitlistMessage");
+
+      if (!emailInput.value.trim()) return;
+
+      message.textContent =
+        "You’re in ✦ We’ll email you when the discovery set goes live.";
+      emailInput.value = "";
+    }
+
+    // Dynamic year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
